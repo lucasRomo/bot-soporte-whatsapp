@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot de soporte por WhatsApp</title>
+<meta name="description" content="Un bot que diagnostica problemas de internet por WhatsApp y arma los tickets para la mesa de ayuda. Python corriendo en tu navegador.">
+<meta name="theme-color" content="#0F4C45">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230F4C45'/><circle cx='9' cy='16' r='3' fill='%23FF5A4F'/><circle cx='16' cy='16' r='3' fill='%23FFB627'/><circle cx='23' cy='16' r='3' fill='%2337D67A'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body data-vista="chat">
+<header class="cabeza">
+  <h1>Bot de soporte por WhatsApp</h1>
+  <p>Vos sos Marta y te quedaste sin internet. Escribile al bot como le escribirías a una persona y mirá cómo se arma el ticket del otro lado.</p>
+</header>
+<nav class="vistas" aria-label="Qué ver">
+  <button type="button" data-ir="chat" aria-pressed="true">Chat del cliente</button>
+  <button type="button" data-ir="mesa" aria-pressed="false">Mesa de ayuda <span id="cuenta"></span></button>
+</nav>
+<main>
+  <section class="celu" aria-label="Chat del cliente">
+    <div class="celu__barra"><span class="celu__foto" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>Fibra del Cerro</strong><span id="presencia">arrancando…</span></div></div>
+    <div class="charla" id="charla" role="log" aria-live="polite" tabindex="0"></div>
+    <div class="sugeridas" id="sugeridas" aria-label="Ideas para probar"></div>
+    <form class="escribir" id="escribir">
+      <label class="oculto" for="entrada">Mensaje</label>
+      <input id="entrada" autocomplete="off" maxlength="300" placeholder="Escribí un mensaje" disabled>
+      <button aria-label="Enviar" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.5-6.5z" fill="currentColor"/></svg></button>
+    </form>
+  </section>
+  <section class="mesa" aria-label="Mesa de ayuda">
+    <div class="mesa__alto">
+      <h2>Mesa de ayuda</h2>
+      <label class="corte"><input type="checkbox" id="corte" disabled><span class="corte__llave" aria-hidden="true"></span>Corte de fibra en el Centro</label>
+    </div>
+    <ol class="tickets" id="tickets"></ol>
+    <div class="mente"><h3>Qué pensó el bot</h3><ol id="traza"><li class="quieto">Mandá un mensaje y acá vas a ver cada decisión.</li></ol></div>
+  </section>
+</main>
+<footer>Fibra del Cerro y sus clientes son inventados. El bot es Python con SQLite y corre entero en esta página, sin servidor. <a href="https://github.com/lucasRomo/bot-soporte-whatsapp">Ver el código</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
